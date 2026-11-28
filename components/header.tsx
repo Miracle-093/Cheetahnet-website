@@ -3,13 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { ChevronDown, Headphones, Menu, RefreshCw, Wrench, X } from "lucide-react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 
 const links = [
-  ["Packages", "/packages"], ["Coverage", "/coverage"], ["About", "/about"], ["Contact", "/contact"],
+  ["Home", "/"], ["Packages", "/packages"], ["Coverage", "/coverage"], ["About", "/about"], ["Contact", "/contact"],
 ];
 
 export function Logo({ className = "h-9 w-auto" }: { className?: string }) {
@@ -18,13 +18,22 @@ export function Logo({ className = "h-9 w-auto" }: { className?: string }) {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [selfHelpOpen, setSelfHelpOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const selfHelpRef = useRef<HTMLDetailsElement>(null);
   const pathname = usePathname();
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (value) => setScrolled(value > 24));
+  useEffect(() => {
+    const close = (event: PointerEvent) => {
+      if (!selfHelpRef.current?.contains(event.target as Node)) setSelfHelpOpen(false);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, []);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500 ${scrolled || open ? "border-white/10 bg-[#010157]/90 shadow-[0_12px_40px_rgba(1,1,87,.35)] backdrop-blur-xl" : "border-transparent bg-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500 ${scrolled || open ? "border-white/10 bg-[#070b2d]/78 shadow-[0_12px_40px_rgba(0,0,0,.3)] backdrop-blur-2xl" : "border-white/[.06] bg-[#070b2d]/20 backdrop-blur-md"}`}>
       <div className={`container flex items-center justify-between transition-[height] duration-500 ${scrolled ? "h-[64px]" : "h-[80px]"}`}>
         <Link href="/" className="logo-link group relative flex items-center" aria-label="CheetahNet home">
           <Logo className={`w-auto transition-[height] duration-500 ${scrolled ? "h-8" : "h-10"}`} />
@@ -38,10 +47,16 @@ export function Header() {
             </Link>;
           })}
         </nav>
-        <div className="hidden items-center gap-4 md:flex">
-          <a href="https://portal.cheetahnet.co.ug/" target="_blank" rel="noreferrer" onClick={() => track("renewal_portal_clicked")} className="group text-sm font-semibold text-white/85 transition hover:text-[#ffb200]">Renew <ArrowUpRight className="ml-0.5 inline size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></a>
-          <Link href="/coverage" className="button-primary !min-h-10 !px-5 text-sm">Check coverage</Link>
-        </div>
+        <details ref={selfHelpRef} open={selfHelpOpen} onToggle={(event) => setSelfHelpOpen(event.currentTarget.open)} className="group relative hidden md:block">
+          <summary onClick={(event) => { event.preventDefault(); setSelfHelpOpen((value) => !value); }} className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-[#ffb200]/45 bg-[#ffb200] px-5 text-sm font-bold text-[#010157] shadow-[0_8px_28px_-10px_rgba(255,178,0,.8)] transition hover:brightness-110 [&::-webkit-details-marker]:hidden">
+            Self help <ChevronDown className="size-4 transition-transform duration-200 group-open:rotate-180" />
+          </summary>
+          <div className="self-help-menu absolute right-0 top-[calc(100%+.75rem)] w-72 overflow-hidden rounded-3xl p-2 shadow-[0_24px_70px_rgba(0,0,0,.55)]">
+            <Link href="/installation" onClick={() => setSelfHelpOpen(false)} className="self-help-item flex items-center gap-3 rounded-2xl p-3.5"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#ffb200] text-[#010157]"><Wrench className="size-4" /></span><span><strong className="block text-sm text-white">Request installation</strong><span className="mt-0.5 block text-xs text-white/70">Book a new fibre connection</span></span></Link>
+            <a href="https://portal.cheetahnet.co.ug/" target="_blank" rel="noreferrer" onClick={() => { track("renewal_portal_clicked"); setSelfHelpOpen(false); }} className="self-help-item flex items-center gap-3 rounded-2xl p-3.5"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/15 text-[#ffb200]"><RefreshCw className="size-4" /></span><span><strong className="block text-sm text-white">Renew subscription</strong><span className="mt-0.5 block text-xs text-white/70">Open the customer portal</span></span></a>
+            <Link href="/contact" onClick={() => setSelfHelpOpen(false)} className="self-help-item flex items-center gap-3 rounded-2xl p-3.5"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/15 text-[#ffb200]"><Headphones className="size-4" /></span><span><strong className="block text-sm text-white">Contact support</strong><span className="mt-0.5 block text-xs text-white/70">Get help from our team</span></span></Link>
+          </div>
+        </details>
         <button className="grid size-10 place-items-center rounded-full md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={open ? "x" : "menu"} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: .2 }}>{open ? <X /> : <Menu />}</motion.span>
@@ -52,9 +67,11 @@ export function Header() {
         {open && <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: .35 }} className="overflow-hidden border-t border-white/10 md:hidden" aria-label="Mobile navigation">
           <motion.div className="container flex flex-col gap-5 py-6" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: .06, delayChildren: .08 } } }}>
             {links.map(([label, href]) => <motion.div key={href} variants={{ hidden: { opacity: 0, x: -16 }, show: { opacity: 1, x: 0 } }}><Link className="text-2xl font-semibold tracking-[-.03em]" href={href} onClick={() => setOpen(false)}>{label}</Link></motion.div>)}
-            <motion.div variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }} className="mt-2 grid gap-3">
-              <Link href="/coverage" className="button-primary" onClick={() => setOpen(false)}>Check coverage</Link>
-              <a href="https://portal.cheetahnet.co.ug/" target="_blank" rel="noreferrer" className="button-secondary">Renew package <ArrowUpRight className="size-4" /></a>
+            <motion.div variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }} className="mt-2 grid gap-2 border-t border-white/10 pt-5">
+              <span className="mb-1 text-xs font-bold uppercase tracking-[.18em] text-[#ffb200]">Self help</span>
+              <Link href="/installation" className="flex items-center gap-3 rounded-2xl bg-white/[.05] p-3.5" onClick={() => setOpen(false)}><Wrench className="size-5 text-[#ffb200]" /><span className="font-semibold">Request installation</span></Link>
+              <a href="https://portal.cheetahnet.co.ug/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl bg-white/[.05] p-3.5" onClick={() => { track("renewal_portal_clicked"); setOpen(false); }}><RefreshCw className="size-5 text-[#ffb200]" /><span className="font-semibold">Renew subscription</span></a>
+              <Link href="/contact" className="flex items-center gap-3 rounded-2xl bg-white/[.05] p-3.5" onClick={() => setOpen(false)}><Headphones className="size-5 text-[#ffb200]" /><span className="font-semibold">Contact support</span></Link>
             </motion.div>
           </motion.div>
         </motion.nav>}

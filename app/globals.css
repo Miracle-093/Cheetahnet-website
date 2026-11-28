@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #010157;
-  --panel: #010157;
+  --ink: #070b2d;
+  --panel: #0d1648;
   --cream: #ffffff;
   --muted: rgba(255, 255, 255, 0.68);
   --gold: #ffb200;
@@ -14,7 +14,8 @@
 html { scroll-behavior: smooth; background: var(--ink); }
 body {
   margin: 0;
-  background: var(--ink);
+  background: radial-gradient(circle at 82% 8%, rgba(68,48,125,.28), transparent 28rem), linear-gradient(145deg, #070b2d 0%, #0b1240 48%, #11163f 100%);
+  background-attachment: fixed;
   color: var(--cream);
   font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -23,6 +24,17 @@ body {
 .font-mono { font-family: var(--font-geist-mono), ui-monospace, monospace; }
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; }
+select {
+  color-scheme: light;
+  background-color: #f8fafc !important;
+  color: #070b2d !important;
+  border-color: rgba(255,255,255,.28) !important;
+}
+select option { background-color: #ffffff !important; color: #070b2d !important; }
+.self-help-menu { background: rgba(7,11,45,.98); border: 1px solid rgba(255,255,255,.24); backdrop-filter: blur(24px); }
+.self-help-item { color: #ffffff; transition: background-color .2s ease, transform .2s ease; }
+.self-help-item + .self-help-item { border-top: 1px solid rgba(255,255,255,.08); }
+.self-help-item:hover, .self-help-item:focus-visible { background: rgba(255,178,0,.14); transform: translateX(-2px); }
 button { cursor: pointer; }
 ::selection { background: var(--gold); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--sand); outline-offset: 4px; }
@@ -37,7 +49,8 @@ button { cursor: pointer; }
 .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
 .section-title { font-size: clamp(2.35rem, 5.2vw, 5rem); line-height: .96; letter-spacing: -.045em; font-weight: 600; }
 .muted { color: var(--muted); }
-.card { background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); border: 1px solid var(--line); border-radius: 24px; }
+.card, .glass-panel { background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.035)); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 24px 70px rgba(0,0,0,.2); backdrop-filter: blur(22px); }
+.card { border-radius: 24px; }
 .grid-noise { background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 40px 40px; }
 .glow { box-shadow: 0 0 80px rgba(255,178,0,.12); }
 .button-primary, .button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 52px; padding: 0 1.25rem; border-radius: 999px; font-weight: 700; transition: .25s ease; }
@@ -90,12 +103,11 @@ button { cursor: pointer; }
 
 
 /* ---------- Brand motion ---------- */
-.hero-shade { background: radial-gradient(circle at 78% 47%, rgba(255,178,0,.18), transparent 30%), linear-gradient(90deg, #010157 0%, rgba(1,1,87,.96) 40%, rgba(1,1,87,.2) 73%, #010157 100%); }
+.hero-shade { background: radial-gradient(circle at 77% 42%, rgba(255,178,0,.2), transparent 27%), radial-gradient(circle at 48% 15%, rgba(67,54,142,.32), transparent 32%), linear-gradient(105deg, #070b2d 0%, #10174a 48%, rgba(18,18,61,.58) 75%, #080b2f 100%); }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
   .hero-stage .container { grid-template-columns: minmax(510px, 1.08fr) minmax(420px, .92fr); gap: 0; }
   .hero-stage .hero-title { font-size: clamp(3.65rem, 5vw, 4.8rem); }
-  .hero-network-canvas { left: 0; right: 0; }
 }
 
 @media (min-width: 641px) and (max-width: 1100px) {
@@ -105,19 +117,14 @@ button { cursor: pointer; }
 @media (min-width: 1024px) {
   .hero-stage .hero-network {
     position: absolute;
-    top: 80px;
+    top: 64px;
     bottom: 0;
     left: 50%;
-    right: calc((100vw - 100%) / -2);
+    right: 0;
     height: auto;
     margin: 0;
   }
-  .hero-stage .hero-network-canvas { left: -6%; right: 0; }
-}
-
-@media (min-width: 1536px) {
-  .hero-stage .hero-network { left: 51%; }
-  .hero-stage .hero-network-canvas { left: -4%; }
+  .hero-stage .hero-network-canvas { left: -8%; right: -2%; }
 }
 
 /* Hero entrance (CSS so it runs before hydration). --d is set inline per element. */
@@ -193,9 +200,9 @@ a:hover > .nav-underline::after { transform: scaleX(1); transform-origin: left; 
 @media (max-width: 640px) {
   .container { width: min(100% - 24px, 1180px); }
   .display { font-size: clamp(3.15rem, 17vw, 5.2rem); }
-  .hero-title { font-size: clamp(3rem, 14vw, 4.65rem); }
-  .hero-stage .container { padding-top: 3.5rem; }
-  .hero-network { height: 300px; margin-inline: -12px; }
+  .hero-title { font-size: clamp(2.7rem, 10.5vw, 3.8rem); line-height: .94; letter-spacing: -.05em; }
+  .hero-stage .container { padding-top: 2.25rem; }
+  .hero-network { height: 260px; margin-inline: -12px; }
   .hero-network-canvas { left: 0; right: 0; }
   .fibre-fallback svg { transform: scale(.88); transform-origin: center; }
   .fibre-fallback .fallback-secondary { display: none; }

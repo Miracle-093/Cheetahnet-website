@@ -118,15 +118,15 @@ function Network({ quality }: { quality: Quality }) {
   const { pointer, size } = useThree();
   const compact = size.width < 360;
   const medium = size.width >= 360 && size.width < 620;
-  const spacious = size.width >= 800;
+  const aspect = size.width / Math.max(size.height, 1);
   const paths = useMemo(() => curves.map((curve) => curve.getPoints(quality === "low" ? 26 : 56)), [quality]);
   useFrame((state) => {
-    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, pointer.x * (compact ? .08 : .22), .025);
-    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, pointer.y * (compact ? .045 : .12), .025);
+    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, pointer.x * (compact ? .08 : .12), .025);
+    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, pointer.y * (compact ? .045 : .07), .025);
     state.camera.lookAt(0, 0, 0);
   });
-  const position: [number, number, number] = compact ? [-.05, .02, 0] : medium ? [-.28, 0, 0] : spacious ? [-1.15, 0, 0] : [-.78, 0, 0];
-  const scale = compact ? .68 : medium ? .84 : spacious ? .86 : .9;
+  const position: [number, number, number] = compact ? [-.05, .02, 0] : [-.28, 0, 0];
+  const scale = compact ? .68 : medium ? .78 : THREE.MathUtils.clamp(.72 + (aspect - .7) * .12, .72, .8);
   return <group position={position} scale={scale}>
     <Core quality={quality} />
     {endpoints.map((endpoint, index) => {
@@ -154,7 +154,7 @@ function ReadySignal({ onReady }: { onReady?: () => void }) {
 }
 
 export function FibreScene({ quality, onReady }: { quality: Quality; onReady?: () => void }) {
-  return <div className="absolute inset-0" aria-hidden="true"><Canvas dpr={quality === "low" ? 1 : [1, 1.5]} camera={{ position: [0, 0, 7.35], fov: 45 }} gl={{ antialias: quality === "high", powerPreference: quality === "low" ? "low-power" : "high-performance", alpha: true }}>
+  return <div className="absolute inset-0" aria-hidden="true"><Canvas dpr={quality === "low" ? 1 : [1, 1.5]} camera={{ position: [0, 0, 8.2], fov: 45 }} gl={{ antialias: quality === "high", powerPreference: quality === "low" ? "low-power" : "high-performance", alpha: true }}>
     <ambientLight intensity={.5} /><pointLight position={[1.8, 1.8, 3]} color="#ffb200" intensity={19} distance={12} /><pointLight position={[-2.5, -1.4, 2]} color="#ffffff" intensity={7} distance={9} /><spotLight position={[0, 4, 5]} color="#ffffff" intensity={7} angle={.55} penumbra={1} /><Network quality={quality} /><ReadySignal onReady={onReady} />
   </Canvas></div>;
 }

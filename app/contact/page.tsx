@@ -1,46 +1,39 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
-import { WHATSAPP_DISPLAY, WHATSAPP_E164, whatsappUrl } from "@/lib/contact";
+import { Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ContactForm } from "@/components/contact-form";
+import { COMPANY_LOCATION, CONTACT_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_E164, whatsappUrl } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Reach CheetahNet 24/7 on WhatsApp or phone for fibre coverage checks, installations and support.",
+  description: "Contact CheetahNet by WhatsApp, email or phone for fibre coverage, installations, billing and technical support.",
   alternates: { canonical: "/contact" },
 };
+
+const contactCard = "flex min-h-28 items-center gap-4 rounded-2xl border border-white/10 bg-white/[.025] p-5 transition hover:border-white/25 hover:bg-white/[.045]";
 
 export default function ContactPage() {
   return (
     <main className="min-h-screen pt-28">
-      <section className="py-20">
-        <div className="container">
-          <span className="eyebrow">24/7 Dedicated support</span>
-          <h1 className="section-title mt-7">Let’s get you connected.</h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-white/65">
-            Real network engineers are on the other end of the line 24/7 — no bots, no scripts, just fast answers on coverage, same-day installation and account support.
-          </p>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="card group p-7 transition hover:border-[#ffb200]/50">
-              <MessageCircle className="size-7 text-[#25D366]" />
-              <h2 className="mt-6 text-2xl font-semibold">WhatsApp</h2>
-              <p className="mt-2 text-sm text-white/55">Fastest way to verify your location and schedule installation.</p>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[#ffb200]">{WHATSAPP_DISPLAY} <ArrowUpRight className="size-4" /></span>
-            </a>
-            <a href={`tel:${WHATSAPP_E164}`} className="card group p-7 transition hover:border-[#ffb200]/50">
-              <Phone className="size-7 text-[#ffb200]" />
-              <h2 className="mt-6 text-2xl font-semibold">Call an engineer</h2>
-              <p className="mt-2 text-sm text-white/55">Speak directly with our network support desk any time, day or night.</p>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[#ffb200]">{WHATSAPP_DISPLAY} <ArrowUpRight className="size-4" /></span>
-            </a>
-            <div className="card p-7">
-              <span className="text-xs font-bold uppercase tracking-[.18em] text-white">Online self-service</span>
-              <h2 className="mt-5 text-2xl font-semibold">Book or renew</h2>
-              <p className="mt-2 text-sm text-white/55">Request a new installation online or renew an existing subscription via Mobile Money.</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/installation" className="button-primary !min-h-10 !px-4 text-xs">Request installation</Link>
-                <a href="https://portal.cheetahnet.co.ug/" target="_blank" rel="noreferrer" className="button-secondary !min-h-10 !px-4 text-xs">Renew portal <ArrowUpRight className="size-3.5" /></a>
-              </div>
+      <section className="relative overflow-hidden py-16 md:py-20">
+        <div className="pointer-events-none absolute left-1/2 top-10 h-80 w-80 rounded-full bg-[#ffb200]/10 blur-[110px]" aria-hidden="true" />
+        <div className="container relative">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="eyebrow">Contact CheetahNet</span>
+            <h1 className="section-title mt-7">A faster way to get answers.</h1>
+            <p className="mt-7 text-lg leading-8 text-white/65">Tell us what you need once, then send it through WhatsApp or email. Our team can help with new connections, coverage, packages, billing and technical support.</p>
+          </div>
+
+          <div className="mx-auto mt-12 max-w-5xl"><ContactForm /></div>
+
+          <div className="mx-auto mt-10 max-w-5xl">
+            <h2 className="text-center text-xl font-semibold text-white">Other ways to reach us</h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <a href={whatsappUrl()} className={`${contactCard} hover:border-[#25D366]/60`} target="_blank" rel="noreferrer"><span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#25D366] text-[#010157]"><MessageCircle className="size-5" /></span><span><strong className="block">WhatsApp</strong><span className="text-sm text-white/50">{WHATSAPP_DISPLAY}</span></span></a>
+              <a href={`mailto:${CONTACT_EMAIL}`} className={`${contactCard} hover:border-[#ffb200]/60`}><span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#ffb200] text-[#010157]"><Mail className="size-5" /></span><span><strong className="block">Email</strong><span className="text-sm text-white/50">{CONTACT_EMAIL}</span></span></a>
+              <a href={`tel:${WHATSAPP_E164}`} className={`${contactCard} hover:border-[#ffb200]/60`}><span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/10 text-[#ffb200]"><Phone className="size-5" /></span><span><strong className="block">Call us</strong><span className="text-sm text-white/50">{WHATSAPP_DISPLAY}</span></span></a>
+              <div className={contactCard}><span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/10 text-[#ffb200]"><MapPin className="size-5" /></span><span><strong className="block">Find us</strong><span className="text-sm text-white/50">{COMPANY_LOCATION}</span></span></div>
             </div>
+            <div className="glass-panel mt-4 flex items-center gap-4 rounded-2xl p-5"><span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#ffb200] text-[#070b2d]"><Clock3 className="size-5" /></span><span><strong className="block text-lg text-white">Real engineers, available 24/7</strong><span className="mt-0.5 block text-sm text-white/60">Direct human help whenever your connection needs it.</span></span></div>
           </div>
         </div>
       </section>

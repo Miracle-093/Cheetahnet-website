@@ -8,6 +8,7 @@ export type AnalyticsEvent =
   | "package_selected"
   | "installation_form_started"
   | "installation_request_submitted"
+  | "contact_form_submitted"
   | "renewal_portal_clicked"
   | "whatsapp_clicked";
 
