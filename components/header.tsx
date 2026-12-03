@@ -11,6 +11,7 @@ import { track } from "@/lib/analytics";
 const links = [
   ["Home", "/"], ["Packages", "/packages"], ["Coverage", "/coverage"], ["About", "/about"], ["Contact", "/contact"],
 ];
+const mobileLinks = [["About", "/about"], ["Contact", "/contact"], ["Privacy", "/privacy"], ["Terms", "/terms"]];
 
 export function Logo({ className = "h-9 w-auto" }: { className?: string }) {
   return <Image src="/brand/cheetahnet-logo.png" alt="CheetahNet" width={375} height={141} priority className={className} />;
@@ -75,17 +76,14 @@ export function Header() {
       <AnimatePresence>
         {open && <motion.nav initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: .28, ease: [.22, 1, .36, 1] }} className="mobile-nav-sheet md:hidden" aria-label="Mobile navigation">
           <motion.div className="container flex min-h-full flex-col py-7" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: .055, delayChildren: .06 } } }}>
-            <p className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-white/40">Explore CheetahNet</p>
+            <p className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-white/40">More from CheetahNet</p>
             <div className="grid gap-1">
-              {links.map(([label, href], index) => <motion.div key={href} variants={{ hidden: { opacity: 0, x: -18 }, show: { opacity: 1, x: 0 } }}><Link className={`flex items-center justify-between border-b border-white/10 py-3 text-[1.65rem] font-semibold tracking-[-.04em] ${pathname === href ? "text-[#ffb200]" : "text-white"}`} href={href} onClick={() => setOpen(false)}><span>{label}</span><span className="text-xs font-bold text-white/25">0{index + 1}</span></Link></motion.div>)}
+              {mobileLinks.map(([label, href], index) => <motion.div key={href} variants={{ hidden: { opacity: 0, x: -18 }, show: { opacity: 1, x: 0 } }}><Link className={`flex items-center justify-between border-b border-white/10 py-3 text-[1.65rem] font-semibold tracking-[-.04em] ${pathname === href ? "text-[#ffb200]" : "text-white"}`} href={href} onClick={() => setOpen(false)}><span>{label}</span><span className="text-xs font-bold text-white/25">0{index + 1}</span></Link></motion.div>)}
             </div>
-            <motion.div variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }} className="mt-auto grid gap-2 pt-7">
-              <span className="mb-1 text-xs font-bold uppercase tracking-[.18em] text-[#ffb200]">Self help</span>
-              <Link href="/installation" className="flex items-center gap-3 rounded-2xl bg-white/[.05] p-3.5" onClick={() => setOpen(false)}><Wrench className="size-5 text-[#ffb200]" /><span className="font-semibold">Request installation</span></Link>
-              <a href="https://portal.cheetahnet.co.ug/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl bg-white/[.05] p-3.5" onClick={() => { track("renewal_portal_clicked"); setOpen(false); }}><RefreshCw className="size-5 text-[#ffb200]" /><span className="font-semibold">Renew subscription</span></a>
-              <Link href="/contact" className="flex items-center gap-3 rounded-2xl bg-white/[.05] p-3.5" onClick={() => setOpen(false)}><Headphones className="size-5 text-[#ffb200]" /><span className="font-semibold">Contact support</span></Link>
+            <motion.div variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }} className="mt-auto rounded-3xl border border-white/10 bg-white/[.04] p-5">
+              <span className="text-xs font-bold uppercase tracking-[.18em] text-[#ffb200]">Primary sections</span>
+              <p className="mt-2 text-sm leading-6 text-white/55">Home, packages, coverage and account support are always available in the bottom navigation.</p>
             </motion.div>
-            <p className="mt-5 text-xs leading-5 text-white/40">Direct support from real network engineers, 24/7.</p>
           </motion.div>
         </motion.nav>}
       </AnimatePresence>
