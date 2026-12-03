@@ -22,8 +22,23 @@ export function MobileActionBar() {
   useEffect(() => {
     if (!selfHelpOpen) return;
     const close = (event: KeyboardEvent) => event.key === "Escape" && setSelfHelpOpen(false);
+    const scrollPosition = window.scrollY;
+    document.body.classList.add("mobile-self-help-open");
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollPosition}px`;
+    document.body.style.width = "100%";
     document.addEventListener("keydown", close);
-    return () => document.removeEventListener("keydown", close);
+    return () => {
+      document.body.classList.remove("mobile-self-help-open");
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
+      document.removeEventListener("keydown", close);
+      const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = "auto";
+      window.scrollTo(0, scrollPosition);
+      window.requestAnimationFrame(() => { document.documentElement.style.scrollBehavior = previousScrollBehavior; });
+    };
   }, [selfHelpOpen]);
 
   return (
