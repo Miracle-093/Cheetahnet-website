@@ -4,7 +4,7 @@ import { Logo } from "@/components/header";
 import { COMPANY_LOCATION, WHATSAPP_DISPLAY, WHATSAPP_E164, whatsappUrl } from "@/lib/contact";
 
 export function Footer() {
-  return <footer className="relative overflow-hidden border-t border-white/10 bg-[#070b2d] py-14">
+  return <footer className="site-footer relative overflow-hidden border-t border-white/10 bg-[#070b2d] py-14">
     <div className="pointer-events-none absolute -bottom-40 left-1/2 h-72 w-[800px] -translate-x-1/2 rounded-full bg-[#ffb200]/[.06] blur-[100px]" aria-hidden="true" />
     <div className="container relative grid gap-10 md:grid-cols-[1.35fr_1fr_1fr_1.15fr]">
       <div><Logo className="h-11 w-auto" /><p className="mt-4 text-xs font-bold uppercase tracking-[.2em] text-[#ffb200]">Pushing Limits</p><p className="mt-3 max-w-sm text-sm leading-6 text-white/55">Precision fibre connectivity for homes, creators and businesses in Uganda.</p><p className="mt-4 inline-flex items-center gap-2 text-sm text-white/60"><MapPin className="size-4 text-[#ffb200]" />{COMPANY_LOCATION}</p></div>

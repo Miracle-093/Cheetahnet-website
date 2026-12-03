@@ -63,13 +63,13 @@ export function ConnectedLife() {
         </button>)}
       </div>
 
-      <div id="connected-life-panel" role="tabpanel" className="relative mt-5 min-h-[650px] overflow-hidden rounded-[32px] bg-[#010157] text-white md:min-h-[720px]">
+      <div id="connected-life-panel" role="tabpanel" className="connected-life-panel relative mt-5 min-h-[650px] overflow-hidden rounded-[32px] bg-[#010157] text-white md:min-h-[720px]">
         {stories.map((story) => <motion.div key={story.id} aria-hidden={active.id !== story.id} initial={false} animate={{opacity:active.id === story.id ? 1 : 0,scale:active.id === story.id ? 1 : 1.015}} transition={{duration:.45,ease:[.22,1,.36,1]}} className="absolute inset-0">
           <Image src={story.image} alt={active.id === story.id ? story.alt : ""} fill priority={story.id === "home"} sizes="(max-width: 768px) 100vw, 1180px" className="ken-burns object-cover object-[68%_center]"/>
         </motion.div>)}
         <div className="connected-life-shade absolute inset-0"/>
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ffb200] to-transparent opacity-80"/>
-        <motion.div key={`${active.id}-copy`} initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.45,delay:.08}} className="relative z-10 flex min-h-[650px] max-w-xl flex-col justify-end p-7 md:min-h-[720px] md:p-12 lg:p-16">
+        <motion.div key={`${active.id}-copy`} initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.45,delay:.08}} className="connected-life-copy relative z-10 flex min-h-[650px] max-w-xl flex-col justify-end p-7 md:min-h-[720px] md:p-12 lg:p-16">
           <span className="text-xs font-bold uppercase tracking-[.2em] text-white">{active.verb}</span>
           <h3 className="mt-5 text-4xl font-semibold leading-[.96] tracking-[-.055em] md:text-6xl">{active.title}</h3>
           <p className="mt-6 max-w-lg text-base leading-7 text-white/75 md:text-lg md:leading-8">{active.description}</p>

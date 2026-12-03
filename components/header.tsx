@@ -31,10 +31,19 @@ export function Header() {
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
   }, []);
+  useEffect(() => {
+    setOpen(false);
+    setSelfHelpOpen(false);
+  }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    document.body.classList.add("mobile-menu-open");
+    return () => document.body.classList.remove("mobile-menu-open");
+  }, [open]);
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500 ${scrolled || open ? "border-white/10 bg-[#070b2d]/78 shadow-[0_12px_40px_rgba(0,0,0,.3)] backdrop-blur-2xl" : "border-white/[.06] bg-[#070b2d]/20 backdrop-blur-md"}`}>
-      <div className={`container flex items-center justify-between transition-[height] duration-500 ${scrolled ? "h-[64px]" : "h-[80px]"}`}>
+      <div className={`container flex items-center justify-between transition-[height] duration-500 ${scrolled || open ? "h-[64px]" : "h-[80px]"}`}>
         <Link href="/" className="logo-link group relative flex items-center" aria-label="CheetahNet home">
           <Logo className={`w-auto transition-[height] duration-500 ${scrolled ? "h-8" : "h-10"}`} />
         </Link>
@@ -64,15 +73,19 @@ export function Header() {
         </button>
       </div>
       <AnimatePresence>
-        {open && <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: .35 }} className="overflow-hidden border-t border-white/10 md:hidden" aria-label="Mobile navigation">
-          <motion.div className="container flex flex-col gap-5 py-6" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: .06, delayChildren: .08 } } }}>
-            {links.map(([label, href]) => <motion.div key={href} variants={{ hidden: { opacity: 0, x: -16 }, show: { opacity: 1, x: 0 } }}><Link className="text-2xl font-semibold tracking-[-.03em]" href={href} onClick={() => setOpen(false)}>{label}</Link></motion.div>)}
-            <motion.div variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }} className="mt-2 grid gap-2 border-t border-white/10 pt-5">
+        {open && <motion.nav initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: .28, ease: [.22, 1, .36, 1] }} className="mobile-nav-sheet md:hidden" aria-label="Mobile navigation">
+          <motion.div className="container flex min-h-full flex-col py-7" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: .055, delayChildren: .06 } } }}>
+            <p className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-white/40">Explore CheetahNet</p>
+            <div className="grid gap-1">
+              {links.map(([label, href], index) => <motion.div key={href} variants={{ hidden: { opacity: 0, x: -18 }, show: { opacity: 1, x: 0 } }}><Link className={`flex items-center justify-between border-b border-white/10 py-3 text-[1.65rem] font-semibold tracking-[-.04em] ${pathname === href ? "text-[#ffb200]" : "text-white"}`} href={href} onClick={() => setOpen(false)}><span>{label}</span><span className="text-xs font-bold text-white/25">0{index + 1}</span></Link></motion.div>)}
+            </div>
+            <motion.div variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }} className="mt-auto grid gap-2 pt-7">
               <span className="mb-1 text-xs font-bold uppercase tracking-[.18em] text-[#ffb200]">Self help</span>
               <Link href="/installation" className="flex items-center gap-3 rounded-2xl bg-white/[.05] p-3.5" onClick={() => setOpen(false)}><Wrench className="size-5 text-[#ffb200]" /><span className="font-semibold">Request installation</span></Link>
               <a href="https://portal.cheetahnet.co.ug/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl bg-white/[.05] p-3.5" onClick={() => { track("renewal_portal_clicked"); setOpen(false); }}><RefreshCw className="size-5 text-[#ffb200]" /><span className="font-semibold">Renew subscription</span></a>
               <Link href="/contact" className="flex items-center gap-3 rounded-2xl bg-white/[.05] p-3.5" onClick={() => setOpen(false)}><Headphones className="size-5 text-[#ffb200]" /><span className="font-semibold">Contact support</span></Link>
             </motion.div>
+            <p className="mt-5 text-xs leading-5 text-white/40">Direct support from real network engineers, 24/7.</p>
           </motion.div>
         </motion.nav>}
       </AnimatePresence>

@@ -199,10 +199,21 @@ a:hover > .nav-underline::after { transform: scaleX(1); transform-origin: left; 
 
 @media (max-width: 640px) {
   .container { width: min(100% - 24px, 1180px); }
-  .display { font-size: clamp(3.15rem, 17vw, 5.2rem); }
-  .hero-title { font-size: clamp(2.7rem, 10.5vw, 3.8rem); line-height: .94; letter-spacing: -.05em; }
-  .hero-stage .container { padding-top: 2.25rem; }
-  .hero-network { height: 260px; margin-inline: -12px; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body.mobile-menu-open { overflow: hidden; }
+  body.mobile-menu-open .mobile-action-bar { display: none; }
+  .display { font-size: clamp(3rem, 15vw, 4.6rem); }
+  .section-title { font-size: clamp(2.15rem, 10vw, 3.1rem); }
+  .hero-title { font-size: clamp(2.55rem, 10.2vw, 3.45rem); line-height: .92; letter-spacing: -.055em; }
+  .hero-stage .container { padding-top: 1.5rem; padding-bottom: 0; }
+  .hero-stage p { line-height: 1.55; }
+  .campaign-pill { padding: .45rem .7rem; font-size: .64rem; }
+  .hero-actions > * { flex: 1 1 0; min-width: 0; padding-inline: .9rem !important; }
+  .hero-actions .button-secondary { display: none; }
+  .hero-proof { margin-top: 1.25rem; padding-block: .75rem; font-size: .72rem; }
+  .hero-proof span { gap: .35rem; }
+  .hero-proof svg { width: .9rem; height: .9rem; }
+  .hero-network { height: 245px; margin: -8px -12px 0; }
   .hero-network-canvas { left: 0; right: 0; }
   .fibre-fallback svg { transform: scale(.88); transform-origin: center; }
   .fibre-fallback .fallback-secondary { display: none; }
@@ -212,4 +223,25 @@ a:hover > .nav-underline::after { transform: scaleX(1); transform-origin: left; 
   .connected-life-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
   .connected-life-tab { min-width: 0; padding-inline: .55rem; font-size: .82rem; }
   .connected-life-shade { background: linear-gradient(0deg, rgba(1,1,87,.98) 0%, rgba(1,1,87,.82) 47%, rgba(1,1,87,.08) 86%); }
+  .connected-life { padding-block: 4.5rem; }
+  .connected-life-panel, .connected-life-copy { min-height: 520px; }
+  .connected-life-panel { border-radius: 24px; }
+  .connected-life-copy { padding: 1.35rem; }
+  .connected-life-copy h3 { font-size: 2.25rem; }
+  .connected-life-copy p { margin-top: 1rem; }
+  .connected-life-copy .button-secondary { display: none; }
+  .benefit-ribbon > div:first-child { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .benefit-ribbon > div:first-child > * { padding: .8rem .5rem; border: 0; }
+  .benefit-ribbon > div:first-child strong { font-size: 1.1rem; line-height: 1.1; }
+  .benefit-ribbon > div:first-child span { font-size: .58rem; letter-spacing: .08em; line-height: 1.35; }
+  .package-rail { display: flex; width: calc(100vw - 12px); margin-right: calc(50% - 50vw); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 12px; padding: 0 24px 1rem 0; scrollbar-width: none; }
+  .package-rail::-webkit-scrollbar { display: none; }
+  .package-rail > * { flex: 0 0 min(84vw, 340px); min-height: 450px; scroll-snap-align: start; }
+  .site-footer { padding-bottom: 2rem; }
 }
+
+.mobile-nav-sheet { position: fixed; inset: 64px 0 0; height: calc(100dvh - 64px); overflow-y: auto; border-top: 1px solid rgba(255,255,255,.1); background: radial-gradient(circle at 90% 12%, rgba(255,178,0,.12), transparent 15rem), #070b2d; }
+.mobile-action-bar { position: fixed; z-index: 60; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 7px; border: 1px solid rgba(255,255,255,.15); border-radius: 22px; background: rgba(7,11,45,.92); box-shadow: 0 16px 48px rgba(0,0,0,.42); backdrop-filter: blur(20px); }
+.mobile-action-primary, .mobile-action-secondary { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: .5rem; border-radius: 16px; font-size: .88rem; font-weight: 800; }
+.mobile-action-primary { background: #ffb200; color: #010157; }
+.mobile-action-secondary { padding-inline: 1rem; background: rgba(255,255,255,.09); color: #fff; }

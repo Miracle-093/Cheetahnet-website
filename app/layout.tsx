@@ -3,6 +3,7 @@ import { Outfit, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { MotionProvider, ScrollProgress } from "@/components/motion";
+import { MobileActionBar } from "@/components/mobile-action-bar";
 import "./globals.css";
 
 // Outfit is the typeface already used on cheetahnet.co.ug, so the redesign stays on-brand.
@@ -24,7 +25,7 @@ export const viewport: Viewport = { themeColor: "#010157" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${outfit.variable} ${mono.variable}`}>
-      <body><MotionProvider><ScrollProgress /><Header />{children}<Footer /></MotionProvider></body>
+      <body><MotionProvider><ScrollProgress /><Header />{children}<Footer /><MobileActionBar /></MotionProvider></body>
     </html>
   );
 }

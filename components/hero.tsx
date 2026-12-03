@@ -25,11 +25,11 @@ export function Hero() {
           <span className="hero-line"><span className="hero-rise" style={rise(3)}>you do next.</span></span>
         </h1>
         <p className="hero-rise mt-5 max-w-[620px] text-base font-medium leading-7 text-white/85 sm:text-lg sm:leading-8 md:text-xl lg:mt-7" style={rise(5)}>Fast, unlimited fibre internet for homes, creators and businesses—from <strong className="text-[#ffb200]">UGX 75,000/month.</strong></p>
-        <div className="hero-rise mt-6 flex flex-col gap-3 sm:flex-row lg:mt-9" style={rise(6)}>
+        <div className="hero-actions hero-rise mt-6 flex gap-3 sm:flex-row lg:mt-9" style={rise(6)}>
           <Link href="#coverage-check" className="button-primary !min-h-14 !px-7" onClick={() => track("hero_cta_clicked", { action: "coverage" })}>Check coverage <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></Link>
           <Link href="#packages" className="button-secondary !min-h-14 !border-white/25 !bg-white/[.06] !px-7" onClick={() => track("hero_cta_clicked", { action: "packages" })}>View packages</Link>
         </div>
-        <div className="hero-rise mt-7 grid max-w-[650px] grid-cols-3 border-y border-white/15 py-3 text-xs sm:text-sm lg:mt-10 lg:py-4" style={rise(7)}>
+        <div className="hero-proof hero-rise mt-7 grid max-w-[650px] grid-cols-3 border-y border-white/15 py-3 text-xs sm:text-sm lg:mt-10 lg:py-4" style={rise(7)}>
           <span className="flex items-center gap-2 text-white/75"><InfinityIcon className="size-4 text-[#ffb200]" /> Unlimited</span>
           <span className="flex items-center justify-center gap-2 border-x border-white/15 text-white/75"><Gauge className="size-4 text-[#ffb200]" /> 15–250 Mbps</span>
           <span className="flex items-center justify-end gap-2 text-white/75"><MapPin className="size-4 text-[#ffb200]" /> Check location</span>
