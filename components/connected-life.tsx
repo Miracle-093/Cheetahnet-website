@@ -74,7 +74,7 @@ export function ConnectedLife() {
           <h3 className="mt-5 text-4xl font-semibold leading-[.96] tracking-[-.055em] md:text-6xl">{active.title}</h3>
           <p className="mt-6 max-w-lg text-base leading-7 text-white/75 md:text-lg md:leading-8">{active.description}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href={`/coverage?package=${active.packageId}`} className="button-primary">Check availability <ArrowRight className="size-4"/></Link>
+            <Link href={`/coverage?package=${active.packageId}`} className="button-primary">Check coverage <ArrowRight className="size-4"/></Link>
             <Link href="#packages" className="button-secondary !border-white/30 !bg-black/30">Compare packages</Link>
           </div>
         </motion.div>
