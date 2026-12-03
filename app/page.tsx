@@ -63,7 +63,7 @@ export default function HomePage() {
           </StaggerItem>
           <StaggerItem className="flex min-h-44 flex-col justify-between rounded-3xl border border-white/10 bg-white p-6 text-[#010157] shadow-[0_20px_60px_rgba(0,0,0,.18)]">
             <div className="relative h-28 w-52 max-w-full overflow-hidden"><Image src="/regulators/pdpo.jpg" alt="Personal Data Protection Office" width={400} height={400} className="absolute -top-10 left-0 h-48 w-48 max-w-none" /></div>
-            <div className="mt-6"><span className="text-xs font-bold uppercase tracking-[.18em] text-[#010157]/50">Registered with</span><p className="mt-1 text-lg font-bold">Personal Data Protection Office</p></div>
+            <div className="mt-6"><span className="text-xs font-bold uppercase tracking-[.18em] text-[#010157]/50">Compliant with</span><p className="mt-1 text-lg font-bold">Personal Data Protection Office</p></div>
           </StaggerItem>
         </Stagger>
       </div>
